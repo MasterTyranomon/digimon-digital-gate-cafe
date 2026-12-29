@@ -1,0 +1,273 @@
+
+/* =================================
+   DIGIMON DIGITAL GATE CAFE
+   Identidade visual: Dark Cafe
+================================= */
+
+:root {
+  --dark: #292F35;
+  --dark-light: #39434B;
+  --cream: #F1E7D5;
+  --green: #DDE9DF;
+  --blue: #83B8C5;
+  --coffee: #493C38;
+  --muted: #766E66;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--coffee);
+  line-height: 1.6;
+}
+
+/* MENU PRINCIPAL */
+
+.site-header {
+  background: var(--dark);
+  color: var(--white);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo small {
+  color: var(--blue);
+}
+
+.logo-icon {
+  margin-right: 8px;
+}
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover {
+  color: var(--blue);
+}
+
+/* DESTAQUE PRINCIPAL */
+
+.hero {
+  background: var(--dark-light);
+  color: var(--white);
+  padding: 85px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  min-height: 370px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: #E0E5E7;
+  margin-bottom: 25px;
+}
+
+.hero-mascot {
+  text-align: center;
+  min-width: 170px;
+}
+
+.hero-mascot span {
+  font-size: 90px;
+}
+
+.hero-mascot p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* BOTÕES */
+
+.primary-button {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--dark);
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+/* SEÇÕES */
+
+.section {
+  padding: 55px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  color: var(--dark);
+}
+
+.section-heading a {
+  color: var(--coffee);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* CARDS */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.content-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(41, 47, 53, 0.08);
+  transition: transform 0.2s;
+}
+
+.content-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-placeholder {
+  background: var(--green);
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.category {
+  color: #478697;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card-content h3 {
+  color: var(--dark);
+  margin: 8px 0;
+}
+
+.card-content p,
+.library-preview p,
+.about p {
+  color: var(--muted);
+}
+
+/* BIBLIOTECA E SOBRE */
+
+.library-preview {
+  background: var(--green);
+}
+
+.about {
+  text-align: center;
+}
+
+.about h2 {
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+/* RODAPÉ */
+
+.site-footer {
+  background: var(--dark);
+  color: #D8DEDF;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav {
+    gap: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 55px 7%;
+  }
+
+  .hero-mascot {
+    align-self: center;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
