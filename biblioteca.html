@@ -247,7 +247,198 @@
 
   </footer>
 
-  <script>
+  <script src="jogos.js"></script>
+
+<script>
+
+  const grupos = {
+
+    portateis: [
+      'WonderSwan',
+      'Game Boy Advance',
+      'Nintendo DS',
+      'PSP'
+    ],
+
+    mesa: [
+      'PlayStation',
+      'PlayStation 2'
+    ]
+
+  };
+
+  const sprites = {
+
+    'WonderSwan': 'patamon-wonderswan.gif',
+    'Game Boy Advance': 'patamon-gba.gif',
+    'Nintendo DS': 'patamon-ds.gif',
+    'PSP': 'patamon-psp.gif',
+    'PlayStation': 'patamon-ps1.gif',
+    'PlayStation 2': 'patamon-ps2.gif'
+
+  };
+
+  const gamesButton = document.getElementById('gamesButton');
+  const routes = document.getElementById('gameRoutes');
+  const lista = document.getElementById('consoleList');
+  const tela = document.getElementById('waitingScreen');
+  const nome = document.getElementById('consoleName');
+
+  const categorias = document.querySelectorAll('.branch-node');
+
+  const catalogo = document.createElement('div');
+
+  catalogo.className = 'reveal';
+  catalogo.hidden = true;
+  catalogo.style.marginTop = '35px';
+
+  tela.before(catalogo);
+
+  function mostrarWonderSwan() {
+
+    catalogo.replaceChildren();
+
+    const titulo = document.createElement('h2');
+
+    titulo.textContent = 'Biblioteca WonderSwan';
+
+    catalogo.appendChild(titulo);
+
+    const grade = document.createElement('div');
+
+    grade.className = 'console-grid';
+
+    jogosWonderSwan.forEach(jogo => {
+
+      const card = document.createElement('a');
+
+      card.href = 'jogo.html?id=' + jogo.id;
+      card.className = 'library-node';
+      card.style.textDecoration = 'none';
+      card.style.display = 'flex';
+      card.style.flexDirection = 'column';
+      card.style.alignItems = 'center';
+      card.style.gap = '15px';
+
+      const capa = document.createElement('img');
+
+      capa.src = jogo.capa;
+      capa.alt = 'Capa de ' + jogo.titulo;
+      capa.style.width = '100%';
+      capa.style.aspectRatio = '3 / 4';
+      capa.style.objectFit = 'contain';
+      capa.loading = 'lazy';
+
+      const nomeJogo = document.createElement('span');
+
+      nomeJogo.textContent = jogo.titulo;
+
+      card.appendChild(capa);
+      card.appendChild(nomeJogo);
+
+      grade.appendChild(card);
+
+    });
+
+    catalogo.appendChild(grade);
+
+    catalogo.hidden = false;
+    tela.hidden = true;
+
+  }
+
+  gamesButton.addEventListener('click', () => {
+
+    routes.hidden = !routes.hidden;
+
+    gamesButton.setAttribute(
+      'aria-expanded', String(!routes.hidden)
+    );
+
+    gamesButton.textContent = routes.hidden
+      ? 'JOGOS ▼'
+      : 'JOGOS ▲';
+
+  });
+
+  categorias.forEach(categoria => {
+
+    categoria.addEventListener('click', () => {
+
+      categorias.forEach(c => {
+        c.setAttribute('aria-expanded', 'false');
+      });
+
+      categoria.setAttribute('aria-expanded', 'true');
+
+      lista.replaceChildren();
+
+      tela.hidden = true;
+      catalogo.hidden = true;
+
+      const consoles = grupos[categoria.dataset.group];
+
+      consoles.forEach(consoleNome => {
+
+        const botao = document.createElement('button');
+
+        botao.className = 'library-node';
+
+        botao.setAttribute('aria-pressed', 'false');
+
+        const imagem = document.createElement('img');
+
+        imagem.src = sprites[consoleNome];
+        imagem.alt = '';
+        imagem.style.width = '160px';
+        imagem.style.maxWidth = '100%';
+        imagem.style.display = 'block';
+        imagem.style.margin = '0 auto 10px';
+        imagem.style.imageRendering = 'pixelated';
+
+        botao.appendChild(imagem);
+
+        const titulo = document.createElement('span');
+
+        titulo.textContent = consoleNome;
+
+        botao.appendChild(titulo);
+
+        botao.addEventListener('click', () => {
+
+          lista.querySelectorAll('button').forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+          });
+
+          botao.setAttribute('aria-pressed', 'true');
+
+          if (consoleNome === 'WonderSwan') {
+
+            mostrarWonderSwan();
+
+          } else {
+
+            catalogo.hidden = true;
+
+            nome.textContent = consoleNome;
+
+            tela.hidden = false;
+
+          }
+
+        });
+
+        lista.appendChild(botao);
+
+      });
+
+      lista.hidden = false;
+
+    });
+
+  });
+
+</script>
 
     const grupos = {
 
