@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap');
+
 /* =================================
    DIGIMON DIGITAL GATE CAFE
    Identidade visual: Dark Cafe
@@ -270,4 +272,69 @@ body {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+/* =================================
+   TIPOGRAFIA - DIGIMON WORLD DS
+================================= */
+
+body {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+h1, h2, h3, h4,
+.logo,
+.main-nav a,
+.primary-button,
+.eyebrow,
+.category,
+.section-heading a,
+button,
+input,
+select {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.logo {
+  font-size: 36px;
+}
+
+.main-nav a {
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.1;
+}
+
+.section-heading h2 {
+  font-size: 40px;
+}
+
+.card-content h3 {
+  font-size: 30px;
+}
+
+.eyebrow,
+.category {
+  font-size: 20px;
+}
+
+.primary-button {
+  font-size: 26px;
+}
+
+.hero-mascot p {
+  font-size: 20px;
+}
+
+.site-footer {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
 }
