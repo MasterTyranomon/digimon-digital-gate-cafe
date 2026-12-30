@@ -5,15 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Digimon Digital Gate Café: notícias e biblioteca histórica de jogos Digimon.">
+
   <title>Digimon Digital Gate Café</title>
-  
-<link rel="stylesheet" href="css/style.css?v=2">
->
+
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body>
 
+  <!-- MENU PRINCIPAL -->
+
   <header class="site-header">
+
     <a href="index.html" class="logo">
       <span class="logo-icon">☕</span>
       <span>Digital Gate <small>Café</small></span>
@@ -21,117 +24,158 @@
 
     <nav class="main-nav">
       <a href="index.html">Início</a>
-      <a href="pages/noticias.html">Notícias</a>
-      <a href="pages/jogos.html">Biblioteca de jogos</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#biblioteca">Biblioteca de jogos</a>
       <a href="#sobre">Sobre</a>
     </nav>
+
   </header>
 
   <main>
 
+    <!-- ÁRVORE DE NAVEGAÇÃO -->
+
+    <nav class="route-tree" aria-label="Rotas do portal">
+
+      <div class="route-root">
+        DIGITAL GATE
+      </div>
+
+      <div class="route-branches">
+
+        <a class="route-node" href="#noticias">
+          NOTÍCIAS
+        </a>
+
+        <a class="route-node" href="#biblioteca">
+          BIBLIOTECA
+        </a>
+
+        <a class="route-node" href="#sobre">
+          SOBRE
+        </a>
+
+      </div>
+
+    </nav>
+
+    <!-- APRESENTAÇÃO DO PORTAL -->
+
     <section class="hero">
+
       <div class="hero-content">
-        <span class="eyebrow">BEM-VINDO AO MUNDO DIGITAL</span>
-        <h1>Uma pausa para o café.<br>Uma viagem pelo mundo digital.</h1>
+
+        <span class="eyebrow">
+          BEM-VINDO AO MUNDO DIGITAL
+        </span>
+
+        <h1>
+          Uma pausa para o café.<br>
+          Uma viagem pelo mundo digital.
+        </h1>
+
         <p>
           Seu ponto de encontro para descobrir notícias,
           histórias e jogos de Digimon.
         </p>
-        <a href="pages/jogos.html" class="primary-button">
+
+        <a href="#biblioteca" class="primary-button">
           Explorar biblioteca
         </a>
+
       </div>
 
       <div class="hero-mascot">
         <span>🐾</span>
         <p>Patamon está te esperando!</p>
       </div>
+
     </section>
 
+    <!-- NOTÍCIAS -->
+
     <section class="section" id="noticias">
+
       <div class="section-heading">
+
         <div>
           <span class="eyebrow">FIQUE POR DENTRO</span>
           <h2>Últimas notícias</h2>
         </div>
-        <a href="pages/noticias.html">Ver todas →</a>
+
       </div>
 
       <div class="news-grid">
+
         <article class="content-card">
+
           <div class="card-placeholder">📰</div>
+
           <div class="card-content">
             <span class="category">Notícias</span>
             <h3>As novidades do mundo Digimon</h3>
             <p>Em breve, acompanhe aqui as principais notícias.</p>
           </div>
+
         </article>
 
         <article class="content-card">
+
           <div class="card-placeholder">🎮</div>
+
           <div class="card-content">
             <span class="category">Lançamentos</span>
             <h3>O que vem por aí?</h3>
             <p>Fique de olho nos próximos jogos e anúncios.</p>
           </div>
+
         </article>
+
       </div>
+
     </section>
 
+    <!-- BIBLIOTECA DE JOGOS -->
+
     <section class="section library-preview" id="biblioteca">
+
       <div class="section-heading">
+
         <div>
           <span class="eyebrow">MEMÓRIA DIGITAL</span>
           <h2>Biblioteca de jogos</h2>
         </div>
-        <a href="pages/jogos.html">Explorar catálogo →</a>
+
       </div>
 
       <p>
         Uma viagem pela história dos jogos Digimon,
         passando por diferentes gerações e plataformas.
       </p>
+
     </section>
 
+    <!-- SOBRE O PROJETO -->
+
     <section class="section about" id="sobre">
+
       <h2>Mais que jogos. Uma história digital.</h2>
+
       <p>
         O Digital Gate Café é um espaço dedicado à preservação,
         descoberta e celebração dos jogos da franquia Digimon.
       </p>
+
     </section>
 
   </main>
+
+  <!-- RODAPÉ -->
 
   <footer class="site-footer">
     <p>Digimon Digital Gate Café © 2026</p>
     <p>Feito com carinho no mundo digital. ☕</p>
   </footer>
 
-  <script src="js/script.js"></script>
 </body>
 </html>
-
-<nav class="route-tree" aria-label="Rotas do portal">
-
-  <div class="route-root">
-    DIGITAL GATE
-  </div>
-
-  <div class="route-branches">
-
-    <a class="route-node" href="#noticias">
-      NOTÍCIAS
-    </a>
-
-    <a class="route-node" href="#biblioteca">
-      BIBLIOTECA
-    </a>
-
-    <a class="route-node" href="#sobre">
-      SOBRE
-    </a>
-
-  </div>
-
-</nav>
