@@ -309,7 +309,32 @@
 
           botao.className = 'library-node';
 
-          botao.textContent = consoleNome;
+          const sprites = {
+  'WonderSwan': 'patamon-wonderswan.gif',
+  'Game Boy Advance': 'patamon-gba.gif',
+  'Nintendo DS': 'patamon-ds.gif',
+  'PSP': 'patamon-psp.gif',
+  'PlayStation': 'patamon-ps1.gif',
+  'PlayStation 2': 'patamon-ps2.gif'
+};
+
+const imagem = document.createElement('img');
+
+imagem.src = sprites[consoleNome];
+imagem.alt = '';
+imagem.style.width = '160px';
+imagem.style.maxWidth = '100%';
+imagem.style.display = 'block';
+imagem.style.margin = '0 auto 10px';
+imagem.style.imageRendering = 'pixelated';
+
+botao.appendChild(imagem);
+
+const titulo = document.createElement('span');
+
+titulo.textContent = consoleNome;
+
+botao.appendChild(titulo);
 
           botao.setAttribute('aria-pressed', 'false');
 
