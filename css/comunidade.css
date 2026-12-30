@@ -1,0 +1,22 @@
+
+.community-panel { margin: 30px 0 0; padding: clamp(16px,4vw,32px); background: #15192e; border: 2px solid #77639c; color: #e2f1d5; }
+.community-panel h2,.community-panel h3 { color: #e2f1d5; margin: 0 0 12px; }
+.community-panel p { margin: 12px 0; }
+.community-panel a { color: #bee4aa; }
+.community-panel fieldset { min-width: 0; margin: 18px 0; border: 1px solid #77639c; padding: 12px; }
+.community-panel legend, .community-panel label { color: #e2f1d5; }
+.community-panel .rating-choices { display:flex; flex-wrap:wrap; gap: 8px; }
+.community-panel .rating-option { position: relative; cursor: pointer; display: inline-flex; align-items:center; }
+.community-panel .rating-option input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.community-panel .rating-option span { display:block; padding:8px 12px; border:1px solid #829a9c; background:#222943; color:#f0dc9a; min-width:44px; text-align:center; }
+.community-panel .rating-option input:checked + span { color:#192b26; background:#dce9b1; border-color:#fff4c2; }
+.community-panel .rating-option input:focus-visible + span { outline: 3px solid #f8cb70; outline-offset:2px; }
+.community-panel textarea { width:100%; min-height:110px; margin:8px 0; border:2px solid #77639c; border-radius:0; background:#f5f1e6; color:#182034; padding:12px; resize:vertical; font:inherit; box-sizing:border-box; }
+.community-panel button { font:inherit; cursor:pointer; border:4px double #e2f1d5; background:#a9cfa0; color:#193d34; padding:10px 20px; }
+.community-panel button:hover { background:#d5e8c9; }
+.community-panel .feedback-note { font-size: 18px; color:#c7d1de; }
+.community-panel .comment-list { display:grid; gap:12px; margin-top:16px; }
+.community-panel .comment-entry { padding:16px; background:#20263c; border-left:3px solid #a9cfa0; overflow-wrap:anywhere; }
+.community-panel .comment-entry p { white-space:pre-wrap; }
+.community-panel .comment-entry time { color:#becbd8; font-size:18px; }
+.community-panel .rating-summary { color:#f0dc9a; font-size:24px; }

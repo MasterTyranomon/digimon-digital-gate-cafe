@@ -11,6 +11,11 @@
 
   <style>
 
+    [hidden] { display: none !important; }
+    .game-story { margin-top: 30px; padding: clamp(16px, 4vw, 28px); background: #fff; border: 2px solid #a9cfa0; }
+    .game-story h2 { color: #193d34; margin-top: 16px; }
+    .game-story ul { padding-left: 24px; }
+    .game-story li { margin: 8px 0; }
     .game-details {
       display: flex;
       flex-wrap: wrap;
@@ -59,6 +64,7 @@
 
   </style>
 
+  <link rel="stylesheet" href="css/comunidade.css?v=1">
 </head>
 
 <body>
@@ -91,6 +97,7 @@
           <h1 id="gameTitle"></h1>
 
           <p>Idioma: Português brasileiro</p>
+          <p><strong>Tradução PT-BR: Mestre Tyranomon (MasterTyranomon)</strong></p>
 
           <a id="gameDownload"
              class="download-button"
@@ -104,6 +111,17 @@
         </div>
 
       </div>
+
+      <article class="game-story" id="gameStory" hidden>
+        <h2>Sinopse da história</h2>
+        <p id="gameSynopsis"></p>
+        <h2>Melhorias e avanços na série</h2>
+        <ul id="gameAdvances"></ul>
+        <h2>Sobre a tradução</h2>
+        <p>Esta edição em português brasileiro foi traduzida pelo Mestre Tyranomon para aproximar os fãs dessas aventuras. As características acima descrevem o jogo original e sua evolução na série; não são uma lista de alterações técnicas do patch.</p>
+        <p><a id="gameSource" target="_blank" rel="noopener noreferrer">Referência sobre o jogo: Wikimon</a><span id="extraSource"></span></p>
+      </article>
+      <section class="community-panel" id="gameFeedback" hidden aria-label="Comentários e avaliações"></section>
 
       <p id="gameError" hidden>
         Jogo não encontrado na biblioteca.
@@ -122,6 +140,7 @@
   </footer>
 
   <script src="jogos.js"></script>
+  <script src="detalhes-jogos.js?v=1"></script>
 
   <script>
 
@@ -144,6 +163,23 @@
       document.getElementById('gameDownload').href = jogo.download;
 
       document.getElementById('gameDetails').hidden = false;
+      const ficha = detalhesJogos[jogo.id];
+      if (ficha) {
+        document.getElementById('gameSynopsis').textContent = ficha.historia;
+        for (const item of ficha.avancos) {
+          const li = document.createElement('li'); li.textContent = item;
+          document.getElementById('gameAdvances').append(li);
+        }
+        document.getElementById('gameSource').href = ficha.fonte;
+        if (ficha.extra) {
+          const a = document.createElement('a'); a.href = ficha.extra; a.textContent = ' · Referência sobre cartas'; a.target = '_blank'; a.rel = 'noopener noreferrer'; document.getElementById('extraSource').append(a);
+        }
+        document.getElementById('gameStory').hidden = false;
+      }
+      const feedback = document.getElementById('gameFeedback');
+      feedback.dataset.feedback = jogo.id;
+      feedback.dataset.rating = 'true';
+      feedback.hidden = false;
 
     } else {
 
@@ -153,6 +189,7 @@
 
   </script>
 
+  <script src="comunidade.js?v=1"></script>
 </body>
 
 </html>

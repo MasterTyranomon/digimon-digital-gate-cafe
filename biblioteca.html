@@ -347,6 +347,17 @@
 
   }
 
+  function mostrarPlayStation() {
+    catalogo.replaceChildren();
+    const titulo = document.createElement("h2"); titulo.textContent = "Biblioteca PlayStation";
+    const card = document.createElement("article");
+    card.className = "library-node"; card.style.cssText = "max-width:400px;margin:20px auto;cursor:default;";
+    const capa = document.createElement("img"); capa.src = "digimon-world-2-em-breve.webp"; capa.alt = "Digimon World 2 — em breve em PT-BR"; capa.style.cssText = "display:block;width:100%;max-width:280px;margin:0 auto 12px;";
+    const nome = document.createElement("h3"); nome.textContent = "Digimon World 2";
+    const estado = document.createElement("p"); estado.textContent = "Próximo projeto de tradução PT-BR — em breve!";
+    card.append(capa,nome,estado); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
+  }
+
   gamesButton.addEventListener('click', () => {
 
     routes.hidden = !routes.hidden;
@@ -416,6 +427,8 @@
 
             mostrarWonderSwan();
 
+          } else if (consoleNome === "PlayStation") {
+            mostrarPlayStation();
           } else {
 
             catalogo.hidden = true;
@@ -437,6 +450,12 @@
     });
 
   });
+
+  if (new URLSearchParams(location.search).get("console") === "PlayStation") {
+    gamesButton.click();
+    document.querySelector('[data-group="mesa"]').click();
+    lista.querySelector("button").click();
+  }
 
 </script>
 
