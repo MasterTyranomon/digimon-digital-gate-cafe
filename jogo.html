@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Biblioteca Digital | Digital Gate Café</title>
+
+  <link rel="stylesheet" href="css/style.css?v=7">
+
+  <style>
+
+    .game-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .game-cover {
+      width: 280px;
+      max-width: 100%;
+      height: auto;
+      border: 3px solid #77639c;
+    }
+
+    .game-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .game-info h1 {
+      color: #193d34;
+    }
+
+    .game-platform {
+      color: #477c73;
+      font-size: 22px;
+    }
+
+    .download-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 18px 35px;
+      background: #a9cfa0;
+      color: #193d34;
+      border: 4px double #e2f1d5;
+      text-decoration: none;
+      font-size: 25px;
+      transition: 0.3s ease;
+    }
+
+    .download-button:hover {
+      background: #c5dfb9;
+      transform: translateY(-3px);
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo-icon">☕</span>
+      <span>Digital Gate <small>Café</small></span>
+    </a>
+
+  </header>
+
+  <main>
+
+    <section class="section">
+
+      <a href="biblioteca.html" class="primary-button">
+        ← Voltar à biblioteca
+      </a>
+
+      <div class="game-details" id="gameDetails" hidden>
+
+        <img id="gameCover" class="game-cover" alt="">
+
+        <div class="game-info">
+
+          <span class="game-platform">WonderSwan</span>
+
+          <h1 id="gameTitle"></h1>
+
+          <p>Idioma: Português brasileiro</p>
+
+          <a id="gameDownload"
+             class="download-button"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            DOWNLOAD ↓
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <p id="gameError" hidden>
+        Jogo não encontrado na biblioteca.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <p>Digimon Digital Gate Café © 2026</p>
+
+    <p>Feito com carinho no mundo digital. ☕</p>
+
+  </footer>
+
+  <script src="jogos.js"></script>
+
+  <script>
+
+    const parametros = new URLSearchParams(window.location.search);
+
+    const id = parametros.get('id');
+
+    const jogo = jogosWonderSwan.find(item => item.id === id);
+
+    if (jogo) {
+
+      document.title = jogo.titulo + ' | Digital Gate Café';
+
+      document.getElementById('gameTitle').textContent = jogo.titulo;
+
+      document.getElementById('gameCover').src = jogo.capa;
+
+      document.getElementById('gameCover').alt = 'Capa de ' + jogo.titulo;
+
+      document.getElementById('gameDownload').href = jogo.download;
+
+      document.getElementById('gameDetails').hidden = false;
+
+    } else {
+
+      document.getElementById('gameError').hidden = false;
+
+    }
+
+  </script>
+
+</body>
+
+</html>
