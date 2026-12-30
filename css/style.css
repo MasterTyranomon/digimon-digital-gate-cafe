@@ -338,3 +338,160 @@ select {
   font-family: 'VT323', monospace;
   font-size: 20px;
 }
+
+/* =================================
+   DIGITAL GATE - FUNDO E NAVEGAÇÃO
+================================= */
+
+body {
+  background-color: #131B39;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px 48px,
+      rgba(116, 87, 185, 0.18) 48px 50px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px 48px,
+      rgba(116, 87, 185, 0.12) 48px 50px
+    );
+  background-attachment: fixed;
+}
+
+.site-header {
+  background: #10162C;
+  border-bottom: 3px solid #6252A2;
+}
+
+.main-nav a {
+  background: #A9D2A0;
+  color: #243F35;
+  border: 3px solid #D8E9BD;
+  box-shadow: 3px 3px 0 #080E23;
+  padding: 6px 15px;
+}
+
+.main-nav a:hover {
+  background: #D8E9BD;
+  color: #172D27;
+}
+
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.hero {
+  background: #182044;
+  border: 2px solid #6252A2;
+}
+
+.section {
+  background: #F1E7D5;
+}
+
+.library-preview {
+  background: #DDE9DF;
+}
+
+/* ÁRVORE DE NAVEGAÇÃO */
+
+.route-tree {
+  padding: 35px 20px;
+  background: rgba(16, 22, 44, 0.88);
+  border: 2px solid #6252A2;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.route-root,
+.route-node {
+  display: inline-block;
+  background: #A9D2A0;
+  color: #243F35;
+  border: 4px solid #D8E9BD;
+  outline: 2px solid #456B55;
+  box-shadow: 4px 4px 0 #080E23;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 26px;
+  padding: 10px 24px;
+  text-decoration: none;
+}
+
+.route-root {
+  margin-bottom: 40px;
+  position: relative;
+  font-size: 32px;
+}
+
+.route-root::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 24px;
+  background: #83A99A;
+  top: calc(100% + 4px);
+  left: 50%;
+}
+
+.route-branches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.route-branches::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 16.6%;
+  right: 16.6%;
+  height: 2px;
+  background: #83A99A;
+}
+
+.route-node {
+  position: relative;
+  transition: 0.2s;
+}
+
+.route-node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  height: 14px;
+  width: 2px;
+  background: #83A99A;
+}
+
+.route-node:hover,
+.route-node:focus-visible {
+  background: #D8E9BD;
+  box-shadow: 0 0 15px #83A99A;
+}
+
+@media (max-width: 700px) {
+  main {
+    margin: 15px;
+  }
+
+  .route-branches {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .route-branches::before {
+    display: none;
+  }
+
+  .route-node::before {
+    display: none;
+  }
+
+  .route-node {
+    font-size: 24px;
+  }
+}
