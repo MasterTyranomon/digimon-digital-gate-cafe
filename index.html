@@ -11,6 +11,54 @@
 
   <link rel="stylesheet" href="css/style.css?v=7">
 
+  <style>
+    .featured-news {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      border: 2px solid #52765e;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 0 #b4c8ac;
+    }
+    .feature-covers {
+      padding: 18px;
+      background: #182044;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      place-items: center;
+      text-decoration: none;
+    }
+    .feature-covers img {
+      display: block;
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      transition: transform .25s;
+    }
+    .feature-covers:hover img { transform: translateY(-3px); }
+    .featured-news .card-content {
+      padding: clamp(20px, 4vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .featured-news .category { color: #355b4c; }
+    .featured-news h3 { font-size: clamp(32px, 4vw, 43px); line-height: 1.1; margin: 12px 0; }
+    .featured-news h3 a { color: var(--dark); text-decoration: none; }
+    .featured-news h3 a:hover { text-decoration: underline; }
+    .featured-news .primary-button { background: var(--green); margin-top: 18px; }
+    .featured-news .primary-button:hover { background: var(--border-green); }
+    @media(max-width:700px) {
+      .featured-news { grid-template-columns: 1fr; }
+      .feature-covers { padding: 12px; gap: 8px; }
+      .feature-covers img { height: clamp(100px, 30vw, 155px); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .feature-covers img { transition: none; }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -143,6 +191,21 @@
           <h2>Últimas notícias</h2>
         </div>
       </div>
+
+      <article class="content-card featured-news" id="destaque">
+        <a class="feature-covers" href="noticia-wonderswan-ptbr.html" aria-label="Ler matéria especial sobre os quatro jogos traduzidos">
+          <img src="1-Digimon-Anode-Cathode-Tamer-PTBR.png" alt="Capa de Digimon Anode/Cathode Tamer">
+          <img src="2-Digimon-Adventure-02-Tag-Tamers-PTBR.png" alt="Capa de Digimon Adventure 02: Tag Tamers">
+          <img src="3-Digimon-Adventure-02-D1-Tamers-PTBR.png" alt="Capa de Digimon Adventure 02: D1 Tamers">
+          <img src="4-Digimon-Tamers-Brave-Tamer-PTBR.png" alt="Capa de Digimon Tamers: Brave Tamer">
+        </a>
+        <div class="card-content">
+          <span class="category">Destaque · Traduções de fãs</span>
+          <h3><a href="noticia-wonderswan-ptbr.html">Quatro clássicos de Digimon do WonderSwan agora em português!</a></h3>
+          <p>Uma viagem de volta ao Mundo Digital, com quatro aventuras que chegam à nossa biblioteca em português brasileiro. Um presente para quem ama Digimon e guarda carinho pelos jogos do WonderSwan.</p>
+          <a href="noticia-wonderswan-ptbr.html" class="primary-button">LER MATÉRIA →</a>
+        </div>
+      </article>
 
       <div class="news-grid">
 
