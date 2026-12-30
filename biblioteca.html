@@ -13,9 +13,9 @@
 
     .console-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 20px;
-      margin-top: 30px;
+      margin: 30px 0;
     }
 
     .console-card {
@@ -23,39 +23,50 @@
       color: #193d34;
       border: 4px double #e2f1d5;
       padding: 25px;
-      text-align: center;
-      transition: transform 0.3s, background 0.3s;
-    }
-
-    .console-card:hover {
-      background: #c5dfb9;
-      transform: translateY(-5px);
-    }
-
-    .console-card summary {
+      font: inherit;
+      font-size: 24px;
       cursor: pointer;
-      list-style: none;
+      transition: 0.3s ease;
     }
 
-    .console-icon {
-      font-size: 45px;
-      display: block;
-      margin-bottom: 15px;
-    }
-
-    .console-card h3 {
-      font-size: 25px;
-      margin: 10px 0;
-    }
-
-    .console-card[open] {
+    .console-card:hover,
+    .console-card[aria-pressed="true"] {
       background: #d5e8c9;
+      transform: translateY(-4px);
     }
 
-    .console-card ul {
-      text-align: left;
-      padding-left: 20px;
-      line-height: 1.7;
+    .waiting-screen {
+      background: #15192e;
+      border: 2px solid #77639c;
+      color: #e2f1d5;
+      padding: 40px 20px;
+      text-align: center;
+      animation: aparecer 0.7s ease;
+    }
+
+    .waiting-screen[hidden] {
+      display: none;
+    }
+
+    .waiting-screen img {
+      width: 100%;
+      max-width: 320px;
+      image-rendering: pixelated;
+    }
+
+    .waiting-screen p {
+      color: #d7e4dc;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
   </style>
@@ -65,12 +76,10 @@
 <body>
 
   <header class="site-header">
-
     <a href="index.html" class="logo">
       <span class="logo-icon">☕</span>
       <span>Digital Gate <small>Café</small></span>
     </a>
-
   </header>
 
   <main>
@@ -83,83 +92,51 @@
 
       <h1>Biblioteca Digital</h1>
 
-      <p>
-        Explore a história dos jogos Digimon.
-        Selecione uma plataforma para iniciar sua jornada.
-      </p>
+      <p>Selecione uma plataforma para iniciar sua jornada.</p>
 
       <div class="console-grid">
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🎮</span>
-            <h3>PlayStation</h3>
-          </summary>
-          <ul>
-            <li>Digimon World</li>
-            <li>Digimon World 2</li>
-            <li>Digimon World 3</li>
-            <li>Digimon Digital Card Battle</li>
-            <li>Digimon Rumble Arena</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          PlayStation
+        </button>
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🕹️</span>
-            <h3>WonderSwan</h3>
-          </summary>
-          <ul>
-            <li>Digimon Adventure: Anode Tamer</li>
-            <li>Digimon Adventure: Cathode Tamer</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          WonderSwan
+        </button>
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🎮</span>
-            <h3>Game Boy Advance</h3>
-          </summary>
-          <ul>
-            <li>Digimon Battle Spirit</li>
-            <li>Digimon Battle Spirit 2</li>
-            <li>Digimon Racing</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          Game Boy Advance
+        </button>
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🎮</span>
-            <h3>Nintendo DS</h3>
-          </summary>
-          <ul>
-            <li>Digimon World DS</li>
-            <li>Digimon World Dawn</li>
-            <li>Digimon World Dusk</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          Nintendo DS
+        </button>
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🎮</span>
-            <h3>PlayStation 2</h3>
-          </summary>
-          <ul>
-            <li>Digimon World 4</li>
-            <li>Digimon Rumble Arena 2</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          PlayStation 2
+        </button>
 
-        <details class="console-card">
-          <summary>
-            <span class="console-icon">🕹️</span>
-            <h3>PSP</h3>
-          </summary>
-          <ul>
-            <li>Digimon Adventure</li>
-            <li>Digimon World Re:Digitize</li>
-          </ul>
-        </details>
+        <button class="console-card" aria-pressed="false">
+          PSP
+        </button>
+
+      </div>
+
+      <div class="waiting-screen" id="waitingScreen" hidden>
+
+        <h2 id="consoleName"></h2>
+
+        <img src="patamon-espera.png"
+             alt="Patamon esperando pacientemente com seu café">
+
+        <h2>Rota digital em construção...</h2>
+
+        <p>Ainda estamos preparando esta biblioteca.</p>
+
+        <p>
+          Enquanto isso, pegue um café e tenha
+          um pouquinho de paciência!
+        </p>
 
       </div>
 
@@ -173,6 +150,37 @@
     <p>Feito com carinho no mundo digital. ☕</p>
 
   </footer>
+
+  <script>
+
+    const botoes = document.querySelectorAll('.console-card');
+    const tela = document.getElementById('waitingScreen');
+    const nome = document.getElementById('consoleName');
+
+    botoes.forEach(botao => {
+
+      botao.addEventListener('click', () => {
+
+        botoes.forEach(b => {
+          b.setAttribute('aria-pressed', 'false');
+        });
+
+        botao.setAttribute('aria-pressed', 'true');
+
+        nome.textContent = botao.textContent.trim();
+
+        tela.hidden = false;
+
+        tela.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+      });
+
+    });
+
+  </script>
 
 </body>
 
