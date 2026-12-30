@@ -1,19 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Digimon Digital Gate Café: notícias e biblioteca histórica de jogos Digimon.">
 
   <title>Digimon Digital Gate Café</title>
 
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
+
 </head>
 
 <body>
 
-  <!-- MENU PRINCIPAL -->
+  <!-- IDENTIDADE DO PORTAL -->
 
   <header class="site-header">
 
@@ -22,44 +24,81 @@
       <span>Digital Gate <small>Café</small></span>
     </a>
 
-    <nav class="main-nav">
-      <a href="index.html">Início</a>
-      <a href="#noticias">Notícias</a>
-      <a href="#biblioteca">Biblioteca de jogos</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-
   </header>
 
   <main>
 
-    <!-- ÁRVORE DE NAVEGAÇÃO -->
+    <!-- DIGITAL GATE -->
 
     <nav class="route-tree" aria-label="Rotas do portal">
 
-      <div class="route-root">
-        DIGITAL GATE
-      </div>
+      <button
+        class="route-root"
+        id="gateButton"
+        type="button"
+        aria-expanded="false"
+        aria-controls="gateRoutes">
 
-      <div class="route-branches">
+        <span id="gateLabel">
+          ABRIR DIGITAL GATE
+        </span>
 
-        <a class="route-node" href="#noticias">
-          NOTÍCIAS
-        </a>
+        <span class="gate-arrow" aria-hidden="true">▼</span>
 
-        <a class="route-node" href="#biblioteca">
-          BIBLIOTECA
-        </a>
+      </button>
 
-        <a class="route-node" href="#sobre">
-          SOBRE
-        </a>
+      <div
+        class="route-reveal"
+        id="gateRoutes"
+        aria-hidden="true"
+        inert>
+
+        <div class="route-reveal-inner">
+
+          <div class="route-branches">
+
+            <a class="route-node" href="#noticias">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-news"
+                alt="">
+
+              <span>NOTÍCIAS</span>
+
+            </a>
+
+            <a class="route-node" href="#biblioteca">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-library"
+                alt="">
+
+              <span>BIBLIOTECA</span>
+
+            </a>
+
+            <a class="route-node" href="#sobre">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-about"
+                alt="">
+
+              <span>SOBRE</span>
+
+            </a>
+
+          </div>
+
+        </div>
 
       </div>
 
     </nav>
 
-    <!-- APRESENTAÇÃO DO PORTAL -->
+    <!-- APRESENTAÇÃO -->
 
     <section class="hero">
 
@@ -97,12 +136,10 @@
     <section class="section" id="noticias">
 
       <div class="section-heading">
-
         <div>
           <span class="eyebrow">FIQUE POR DENTRO</span>
           <h2>Últimas notícias</h2>
         </div>
-
       </div>
 
       <div class="news-grid">
@@ -135,17 +172,15 @@
 
     </section>
 
-    <!-- BIBLIOTECA DE JOGOS -->
+    <!-- BIBLIOTECA -->
 
     <section class="section library-preview" id="biblioteca">
 
       <div class="section-heading">
-
         <div>
           <span class="eyebrow">MEMÓRIA DIGITAL</span>
           <h2>Biblioteca de jogos</h2>
         </div>
-
       </div>
 
       <p>
@@ -155,7 +190,7 @@
 
     </section>
 
-    <!-- SOBRE O PROJETO -->
+    <!-- SOBRE -->
 
     <section class="section about" id="sobre">
 
@@ -173,9 +208,39 @@
   <!-- RODAPÉ -->
 
   <footer class="site-footer">
+
     <p>Digimon Digital Gate Café © 2026</p>
+
     <p>Feito com carinho no mundo digital. ☕</p>
+
   </footer>
 
+  <!-- CONTROLE DO DIGITAL GATE -->
+
+  <script>
+
+    const gateButton = document.getElementById('gateButton');
+    const gateRoutes = document.getElementById('gateRoutes');
+    const gateLabel = document.getElementById('gateLabel');
+
+    gateButton.addEventListener('click', function () {
+
+      const isOpen = gateRoutes.classList.toggle('is-open');
+
+      gateButton.setAttribute('aria-expanded', String(isOpen));
+
+      gateRoutes.setAttribute('aria-hidden', String(!isOpen));
+
+      gateRoutes.inert = !isOpen;
+
+      gateLabel.textContent = isOpen
+        ? 'FECHAR DIGITAL GATE'
+        : 'ABRIR DIGITAL GATE';
+
+    });
+
+  </script>
+
 </body>
+
 </html>
