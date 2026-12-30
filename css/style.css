@@ -497,3 +497,42 @@ main {
   }
 
 }
+
+/* PATAMON - ANFITRIÃO DO CAFÉ */
+
+.patamon-sprite {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 15px;
+
+  image-rendering: pixelated;
+  animation: patamonFloat 4s ease-in-out infinite;
+
+  filter: drop-shadow(
+    0 8px 12px rgba(131, 184, 197, 0.25)
+  );
+}
+
+@keyframes patamonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 700px) {
+  .patamon-sprite {
+    width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patamon-sprite {
+    animation: none;
+  }
+}
